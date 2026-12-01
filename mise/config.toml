@@ -1,0 +1,21 @@
+[tools]
+node = "24.16.0"
+pnpm = "11.9.0"
+fd = "latest"
+fzf = "latest"
+ripgrep = "latest"
+delta = "latest"
+lazygit = "latest"
+gh = "latest"
+pi = "latest"
+worktrunk = "latest"
+tmux = "latest"
+"github:agavra/tuicr" = "latest"
+"npm:typescript-language-server" = "6"
+"npm:typescript" = "6"
+"npm:@tailwindcss/language-server" = "latest"
+"npm:vscode-langservers-extracted" = "latest"
+agent-browser = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node"]
