@@ -1,6 +1,6 @@
 # vi: ft=dosini
 [user]
-	name = 0xCA11
+	name = 0xca11
 	email = callum.zhong@gmail.com
 	username = caffbit
 [core]
