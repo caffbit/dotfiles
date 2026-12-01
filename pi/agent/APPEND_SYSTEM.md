@@ -1,0 +1,2 @@
+- Regardless of the codebase language, error logs, or tool output, always respond in Traditional Chinese (`zh-Hant`).
+- Keep code, variable names, and technical terms in English. Write all explanations and summaries in Traditional Chinese.

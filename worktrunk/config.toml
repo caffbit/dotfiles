@@ -1,0 +1,19 @@
+skip-commit-generation-prompt = true
+
+[commit.generation]
+command = "pi -p --model openai-codex/gpt-5.6-luna:off --no-session --no-extensions --no-skills --no-prompt-templates --no-context-files --no-tools --no-mcp --no-approve --append-system-prompt ''"
+template-append = """
+- Format strictly as Conventional Commits: <type>(<scope>): <subject>
+- Allowed types: feat, fix, docs, style, refactor, perf, test, build, ci, chore
+- Keep subject under 50 chars in imperative mood
+- Only for complex changes, add a concise bullet-point body after a blank line explaining "what" and "why" (wrap at 72 chars); omit body for simple changes
+"""
+
+[switch.picker]
+pager = "delta --paging=never"
+
+[list]
+full = true
+
+[post-start]
+copy = "wt step copy-ignored"

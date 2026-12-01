@@ -1,0 +1,25 @@
+{
+  "permission": {
+    "*": "allow",
+    "path": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.env.example": "allow",
+      "auth.json": "deny"
+    },
+    "bash": {
+      "*": "allow",
+      "rm -rf *": "deny",
+      "sudo *": "ask"
+    },
+    "external_directory": {
+      "*": "deny",
+      "/tmp/*": "allow",
+      "~/.pi/*": "allow",
+      "~/.local/share/mise/*": "allow",
+      "~/dotfiles/pi-packages/*": "allow",
+      "/workspaces/*.tickets/*": "allow"
+    }
+  }
+}

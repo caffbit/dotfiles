@@ -1,0 +1,19 @@
+{
+  "theme": "system",
+  "enabledmodels": [
+    "openai-codex/gpt-5.6-sol",
+    "openai-codex/gpt-5.6-luna",
+    "openrouter/anthropic/claude-sonnet-5.5",
+    "openrouter/google/gemini-4-neon"
+  ],
+  "defaultProvider": "openai-codex",
+  "defaultModel": "openai-codex/gpt-5.6-luna",
+  "enableInstallTelemetry": false,
+  "enableAnalytics": false,
+  "extensions":[
+    "-builtin:mcp",
+    "-builtin:llama.cpp",
+    "-builtin:codemode",
+    "-builtin:tool-search"
+  ]
+}

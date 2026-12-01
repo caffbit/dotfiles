@@ -1,0 +1,9 @@
+[submodule "vim"]
+	path = vim
+	url = git@github.com:caffbit/vimrc.git
+[submodule "pi-packages"]
+	path = pi-packages
+	url = git@github.com:caffbit/pi-packages.git
+[submodule "ticket"]
+	path = ticket
+	url = git@github.com:caffbit/ticket.git
