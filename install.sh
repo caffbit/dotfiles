@@ -26,12 +26,12 @@ clone_if_missing() {
   git clone --depth 1 "$repo" "$dst"
 }
 
-# 1. Submodules
+# Submodules
 if [[ -f .gitmodules ]] && command -v git >/dev/null 2>&1; then
   git submodule update --init --recursive --depth 1
 fi
 
-# 2. Core symlinks
+# Core symlinks
 mkdir -p "$XDG_CONFIG_HOME"
 link_force "$DOTFILES_DIR/.zshrc"            "$HOME/.zshrc"
 link_force "$DOTFILES_DIR/.gitconfig"        "$HOME/.gitconfig"
@@ -41,19 +41,24 @@ link_force "$DOTFILES_DIR/tuicr"             "$XDG_CONFIG_HOME/tuicr"
 link_force "$DOTFILES_DIR/tmux/tmux.conf"    "$XDG_CONFIG_HOME/tmux/tmux.conf"
 link_force "$DOTFILES_DIR/mise"              "$XDG_CONFIG_HOME/mise"
 
-# 3. Vim
+# Vim
 if [[ -d "$DOTFILES_DIR/.vim" ]]; then
   rm -rf "$HOME/.vim"
   cp -a "$DOTFILES_DIR/.vim" "$HOME/.vim"
 fi
 
-# 4. Zsh plugins & prompt
+# Pi
+if [[ -d "$DOTFILES_DIR/pi" && ! -e "$HOME/.pi" ]]; then
+  cp -a "$DOTFILES_DIR/pi" "$HOME/.pi"
+fi
+
+# Zsh plugins & prompt
 if command -v git >/dev/null 2>&1; then
   clone_if_missing "https://github.com/zsh-users/zsh-syntax-highlighting.git" "$ZSH_CUSTOM_DIR/plugins/zsh-syntax-highlighting"
   clone_if_missing "https://github.com/sindresorhus/pure.git"                 "$ZSH_CUSTOM_DIR/plugins/pure"
 fi
 
-# 5. Toolchain (mise)
+# Toolchain (mise)
 if command -v mise >/dev/null 2>&1; then
   mise trust --all --yes >/dev/null 2>&1 || true
   mise install --yes
