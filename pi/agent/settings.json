@@ -1,0 +1,15 @@
+{
+  "theme": "mellow",
+  "enabledModels": [
+    "openai-codex/gpt-6.1-sol",
+    "openrouter/google/gemini-3.8-flash"
+  ],
+  "defaultModel": "openai-codex/gpt-6.1-sol",
+  "enableInstallTelemetry": false,
+  "enableAnalytics": false
+  "extensions":[
+    "-builtin:mcp",
+    "-builtin:llama.cpp",
+    "-builtin:codemode"
+  ]
+}

@@ -4,6 +4,7 @@ export LC_CTYPE=en_US.UTF-8
 export VISUAL="vi"
 export EDITOR="vi"
 export DISABLE_TELEMETRY=1
+export LS_COLORS="${LS_COLORS}:ow=01;34:tw=01;34:st=01;34"
 
 # Oh My Zsh
 # https://github.com/ohmyzsh/ohmyzsh
