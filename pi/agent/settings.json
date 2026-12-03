@@ -6,10 +6,11 @@
   ],
   "defaultModel": "openai-codex/gpt-6.1-sol",
   "enableInstallTelemetry": false,
-  "enableAnalytics": false
+  "enableAnalytics": false,
   "extensions":[
     "-builtin:mcp",
     "-builtin:llama.cpp",
-    "-builtin:codemode"
+    "-builtin:codemode",
+    "-builtin:tool-search"
   ]
 }
