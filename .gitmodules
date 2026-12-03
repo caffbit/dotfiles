@@ -1,3 +1,9 @@
-[submodule ".vim"]
-	path = .vim
+[submodule "vim"]
+	path = vim
 	url = https://github.com/caffbit/vimrc.git
+[submodule "pi-packages"]
+	path = pi-packages
+	url = https://github.com/caffbit/pi-packages.git
+[submodule "ticket"]
+	path = ticket
+	url = https://github.com/caffbit/ticket.git

@@ -33,18 +33,24 @@ fi
 
 # Core symlinks
 mkdir -p "$XDG_CONFIG_HOME"
-link_force "$DOTFILES_DIR/.zshrc"            "$HOME/.zshrc"
 link_force "$DOTFILES_DIR/.gitconfig"        "$HOME/.gitconfig"
+link_force "$DOTFILES_DIR/.gitignore-global" "$HOME/.gitignore-global"
 link_force "$DOTFILES_DIR/lazygit"           "$XDG_CONFIG_HOME/lazygit"
 link_force "$DOTFILES_DIR/worktrunk"         "$XDG_CONFIG_HOME/worktrunk"
 link_force "$DOTFILES_DIR/tuicr"             "$XDG_CONFIG_HOME/tuicr"
 link_force "$DOTFILES_DIR/tmux/tmux.conf"    "$XDG_CONFIG_HOME/tmux/tmux.conf"
 link_force "$DOTFILES_DIR/mise"              "$XDG_CONFIG_HOME/mise"
 
+# .zshrc
+if [[ -f "$HOME/.zshrc" ]] && ! grep -Fxq -- "source \"$DOTFILES_DIR/.zshrc\"" "$HOME/.zshrc"; then printf '\nsource "%s/.zshrc"\n' "$DOTFILES_DIR" >> "$HOME/.zshrc"; fi
+
+# .bashrc
+if [[ -f "$HOME/.bashrc" ]] && ! grep -Fxq -- "source \"$DOTFILES_DIR/.bashrc\"" "$HOME/.bashrc"; then printf '\nsource "%s/.bashrc"\n' "$DOTFILES_DIR" >> "$HOME/.bashrc"; fi
+
 # Vim
-if [[ -d "$DOTFILES_DIR/.vim" ]]; then
+if [[ -d "$DOTFILES_DIR/vim" ]]; then
   rm -rf "$HOME/.vim"
-  cp -a "$DOTFILES_DIR/.vim" "$HOME/.vim"
+  cp -a "$DOTFILES_DIR/vim" "$HOME/.vim"
 fi
 
 # Pi
@@ -52,10 +58,14 @@ if [[ -d "$DOTFILES_DIR/pi" && ! -e "$HOME/.pi" ]]; then
   cp -a "$DOTFILES_DIR/pi" "$HOME/.pi"
 fi
 
-# Zsh plugins & prompt
-if command -v git >/dev/null 2>&1; then
-  clone_if_missing "https://github.com/zsh-users/zsh-syntax-highlighting.git" "$ZSH_CUSTOM_DIR/plugins/zsh-syntax-highlighting"
-  clone_if_missing "https://github.com/sindresorhus/pure.git"                 "$ZSH_CUSTOM_DIR/plugins/pure"
+# Ticket
+if [[ -f "$DOTFILES_DIR/ticket/ticket" ]]; then
+  [[ -d "$HOME/.local/bin" ]] || mkdir -p "$HOME/.local/bin"
+  link_force "$DOTFILES_DIR/ticket/ticket" "$HOME/.local/bin/tk"
+  for plugin in "$DOTFILES_DIR"/ticket/plugins/ticket-*; do
+    [[ -f "$plugin" && -x "$plugin" ]] || continue
+    link_force "$plugin" "$HOME/.local/bin/$(basename "$plugin")"
+  done
 fi
 
 # Toolchain (mise)
