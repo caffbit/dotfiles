@@ -49,6 +49,9 @@ export PATH="$HOME/.local/bin:$PATH"
 export VISUAL="vi"
 export EDITOR="vi"
 export DISABLE_TELEMETRY=1
+export LS_COLORS="${LS_COLORS}:ow=01;34:tw=01;34:st=01;34"
+
+stty -ixon
 
 # mise
 # https://github.com/jdx/mise
