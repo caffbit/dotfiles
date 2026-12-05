@@ -42,10 +42,10 @@ link_force "$DOTFILES_DIR/tmux/tmux.conf"    "$XDG_CONFIG_HOME/tmux/tmux.conf"
 link_force "$DOTFILES_DIR/mise"              "$XDG_CONFIG_HOME/mise"
 
 # .zshrc
-if [[ -f "$HOME/.zshrc" ]] && ! grep -Fxq -- "source \"$DOTFILES_DIR/.zshrc\"" "$HOME/.zshrc"; then printf '\nsource "%s/.zshrc"\n' "$DOTFILES_DIR" >> "$HOME/.zshrc"; fi
+if [[ -f "$HOME/.zshrc" ]] && ! grep -Fxq -- "[[ -f \"$DOTFILES_DIR/.zshrc\" ]] && source \"$DOTFILES_DIR/.zshrc\"" "$HOME/.zshrc"; then printf '\n[[ -f "%s/.zshrc" ]] && source "%s/.zshrc"\n' "$DOTFILES_DIR" "$DOTFILES_DIR" >> "$HOME/.zshrc"; fi
 
 # .bashrc
-if [[ -f "$HOME/.bashrc" ]] && ! grep -Fxq -- "source \"$DOTFILES_DIR/.bashrc\"" "$HOME/.bashrc"; then printf '\nsource "%s/.bashrc"\n' "$DOTFILES_DIR" >> "$HOME/.bashrc"; fi
+if [[ -f "$HOME/.bashrc" ]] && ! grep -Fxq -- "[[ -f \"$DOTFILES_DIR/.bashrc\" ]] && source \"$DOTFILES_DIR/.bashrc\"" "$HOME/.bashrc"; then printf '\n[[ -f "%s/.bashrc" ]] && source "%s/.bashrc"\n' "$DOTFILES_DIR" "$DOTFILES_DIR" >> "$HOME/.bashrc"; fi
 
 # Vim
 if [[ -d "$DOTFILES_DIR/vim" ]]; then

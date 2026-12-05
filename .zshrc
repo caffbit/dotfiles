@@ -22,7 +22,7 @@ zstyle ':vcs_info:git*+set-message:*' hooks git-untracked
 }
 
 setopt PROMPT_SUBST
-export PROMPT='%n:%1~$vcs_info_msg_0_ %# '
+export PROMPT='%(#.%F{red}.%F{green})%n%f:[%1~]$vcs_info_msg_0_ %# '
 export CLICOLOR=1
 
 # enable color support of ls and also add handy aliases

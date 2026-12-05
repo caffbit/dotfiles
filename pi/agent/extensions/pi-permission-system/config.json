@@ -9,7 +9,7 @@
       "auth.json": "deny"
     },
     "bash": {
-      "*": "ask",
+      "*": "allow",
       "rm -rf *": "deny",
       "sudo *": "ask"
     },
