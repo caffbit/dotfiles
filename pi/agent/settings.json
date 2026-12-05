@@ -1,5 +1,5 @@
 {
-  "theme": "mellow",
+  "theme": "system",
   "enabledModels": [
     "openrouter/google/gemini-3.8-flash",
     "openrouter/anthropic/claude-haiku-5.5"
