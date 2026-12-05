@@ -14,7 +14,6 @@ tmux = "latest"
 "npm:typescript-language-server" = "6"
 "npm:typescript" = "6"
 "npm:@tailwindcss/language-server" = "latest"
-"npm:vscode-langservers-extracted" = "latest"
 agent-browser = "latest"
 
 [settings]
