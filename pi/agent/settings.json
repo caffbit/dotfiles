@@ -1,10 +1,10 @@
 {
   "theme": "mellow",
   "enabledModels": [
-    "openai-codex/gpt-6.1-sol",
-    "openrouter/google/gemini-3.8-flash"
+    "openrouter/google/gemini-3.8-flash",
+    "openrouter/anthropic/claude-haiku-5.5"
   ],
-  "defaultModel": "openai-codex/gpt-6.1-sol",
+  "defaultModel": "openrouter/google/gemini-3.8-flash",
   "enableInstallTelemetry": false,
   "enableAnalytics": false,
   "extensions":[
