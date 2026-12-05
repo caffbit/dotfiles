@@ -15,6 +15,7 @@
     },
     "external_directory": {
       "*": "deny",
+      "/tmp/*": "allow",
       "~/.pi/*": "allow",
       "~/.local/share/mise/*": "allow",
       "~/dotfiles/pi-packages/*": "allow",

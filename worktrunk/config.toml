@@ -12,3 +12,6 @@ pager = "delta --paging=never"
 
 [list]
 full = true
+
+[post-start]
+copy = "wt step copy-ignored"
