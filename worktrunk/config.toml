@@ -4,7 +4,7 @@ skip-commit-generation-prompt = true
 command = "pi -p --model openai-codex/gpt-5.6-luna:off --no-session --no-extensions --no-skills --no-prompt-templates --no-context-files --no-tools --no-mcp --no-approve --append-system-prompt ''"
 template-append = """
 - Format: `<type>(<scope>): <subject>` (types: feat, fix, docs, refactor, chore, test, etc.; scope is optional).
-- Write BOTH subject and body in Traditional Chinese (zh-Hant), keeping type and scope in English (e.g., `feat(auth): 新增登入功能`).
+- Write both subject and body in English (e.g., `feat(auth): add login support`).
 """
 
 
