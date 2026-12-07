@@ -11,10 +11,11 @@ pi = "latest"
 worktrunk = "latest"
 tmux = "latest"
 "github:agavra/tuicr" = "latest"
-"npm:typescript-language-server" = "6"
-"npm:typescript" = "6"
+"npm:typescript" = "7"
 "npm:@tailwindcss/language-server" = "latest"
 agent-browser = "latest"
+oxfmt = "latest"
+oxlint = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["node"]
