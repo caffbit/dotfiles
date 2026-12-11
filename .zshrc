@@ -51,7 +51,41 @@ export EDITOR="vi"
 export DISABLE_TELEMETRY=1
 export LS_COLORS="${LS_COLORS}:ow=01;34:tw=01;34:st=01;34"
 
-stty -ixon
+# Large history capacity
+HISTSIZE=1000000
+SAVEHIST=1000000
+HISTFILE="$HOME/.zsh_history"
+
+# Ignore commands starting with a space
+setopt HIST_IGNORE_SPACE
+
+# Remove older duplicate history entries
+setopt HIST_IGNORE_ALL_DUPS
+
+# Skip duplicate entries during history search
+setopt HIST_FIND_NO_DUPS
+
+# Remove duplicate entries when saving history
+setopt HIST_SAVE_NO_DUPS
+
+# Expire duplicate entries first
+setopt HIST_EXPIRE_DUPS_FIRST
+
+# Share history across terminal sessions
+setopt SHARE_HISTORY
+
+# Store timestamps and command duration
+setopt EXTENDED_HISTORY
+
+# Exclude frequently used, low-value commands
+HISTORY_IGNORE='(vi|vi *|vim|vim *|cd|cd *|ls|ls *|ll|ll *|la|pwd|clear|exit|history|history *|rm|rm *)'
+
+# Disable software flow control
+[[ -t 0 ]] && stty -ixon
+
+# Enable incremental history search
+bindkey '^R' history-incremental-search-backward
+bindkey '^S' history-incremental-search-forward
 
 # mise
 # https://github.com/jdx/mise

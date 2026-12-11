@@ -44,7 +44,24 @@ export EDITOR="vi"
 export DISABLE_TELEMETRY=1
 export LS_COLORS="${LS_COLORS}:ow=01;34:tw=01;34:st=01;34"
 
-stty -ixon
+# Unlimited command history
+HISTSIZE=-1
+HISTFILESIZE=-1
+
+# Ignore commands starting with a space and remove duplicates
+HISTCONTROL=ignoreboth:erasedups
+
+# Exclude frequently used, low-value commands from history
+HISTIGNORE='vi:vi *:vim:vim *:cd:cd *:ls:ls *:ll:ll *:la:pwd:clear:exit:history:history *:rm:rm *'
+
+# Append history instead of overwriting it
+shopt -s histappend
+
+# Include timestamps in history output
+HISTTIMEFORMAT='%F %T  '
+
+# Disable software flow control to enable Ctrl+S history search
+[[ -t 0 ]] && stty -ixon
 
 # mise
 # https://github.com/jdx/mise
