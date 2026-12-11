@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-npx skills add vercel-labs/agent-browser -g -a pi -y
+npx skills add vercel-labs/agent-browser -g -a pi -y -q
 pi install npm:@agnishc/edb-context-viewer
 pi install npm:pi-web-access
 pi install npm:@gotgenes/pi-permission-system
