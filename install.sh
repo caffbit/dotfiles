@@ -5,7 +5,6 @@ export DEBIAN_FRONTEND=noninteractive
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ZSH_CUSTOM_DIR="${ZSH_CUSTOM_DIR:-$HOME/.oh-my-zsh/custom}"
 
 cd "$DOTFILES_DIR"
 
@@ -73,3 +72,5 @@ if command -v mise >/dev/null 2>&1; then
   mise trust --all --yes >/dev/null 2>&1 || true
   mise install --yes
 fi
+
+exec "$DOTFILES_DIR/install-skills.sh"
