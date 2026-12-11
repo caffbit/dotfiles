@@ -1,13 +1,16 @@
 {
-  "theme": "nord",
+  "theme": "system",
   "enabledModels": [
-    "openai-codex/gpt-5.6-sol",
-    "openai-codex/gpt-5.6-luna",
+    "openai-codex/gpt-6.1-sol",
+    "openai-codex/gpt-6-luna",
     "openrouter/anthropic/claude-sonnet-5.5",
     "openrouter/google/gemini-4-neon"
   ],
+  "modelThinkingLevels":{
+    "openai-codex/gpt-6-luna": "xhigh"
+  },
   "defaultProvider": "openai-codex",
-  "defaultModel": "openai-codex/gpt-5.6-luna",
+  "defaultModel": "openai-codex/gpt-6.1-sol",
   "enableInstallTelemetry": false,
   "enableAnalytics": false,
   "extensions":[
